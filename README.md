@@ -3,7 +3,7 @@
 This repo is a Claude Code **plugin marketplace** with one plugin, `story-studio`.
 
 - **Client page (Start here / Downloads / Help):** https://elevationproject8-glitch.github.io/story-studio-plugin/ (source: `docs/index.html`, GitHub Pages)
-- **Install link clients paste into Claude:** https://github.com/elevationproject8-glitch/story-studio-plugin/blob/main/INSTALL.md (Claude follows it)
+- **Install link clients paste into Claude:** https://raw.githubusercontent.com/elevationproject8-glitch/story-studio-plugin/main/INSTALL.md (Claude follows it)
 - Longer written guide: [CLIENT-SETUP.md](CLIENT-SETUP.md)
 
 ```
