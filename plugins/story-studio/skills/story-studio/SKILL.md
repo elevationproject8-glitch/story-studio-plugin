@@ -29,7 +29,11 @@ Each brand has a folder holding a `brand.json`. The default location is `~/Story
 ## Setup (first time only)
 
 1. Run `python3 ${CLAUDE_SKILL_DIR}/scripts/studio.py doctor`.
-   - If it prints `NOT READY`, explain the fix in plain words and stop. The usual fix is to install Google Chrome, then run doctor again.
+   - Fix what you can for them, one plain sentence per step:
+     - `python3` missing on Mac: run `xcode-select --install` and tell them to click **Install** in the pop-up.
+     - `python3` missing on Windows: offer to run `winget install -e --id Python.Python.3.12`.
+     - No browser: Edge is already on every Windows PC. On a Mac, ask them to install Google Chrome from https://www.google.com/chrome/.
+   - Run doctor again until it prints `READY`.
 2. Ask the client these questions in one short message. Defaults are in brackets.
    - Brand or account name, and Instagram handle.
    - DM keyword for their call to action, if they have one.

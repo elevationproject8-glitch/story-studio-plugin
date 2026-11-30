@@ -1,6 +1,6 @@
 {
   "name": "story-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turns an Instagram story plan (PDF or text) into on-brand 1080x1920 story frames, leaves sticker spots empty, and makes a sticker-guide copy of each.",
   "author": { "name": "Elevation Project" }
 }

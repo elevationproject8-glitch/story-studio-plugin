@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story Studio · Start here</title>
+<meta name="description" content="Set up Story Studio in Claude in five steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e10;--panel:#17171a;--line:#2a2a2f;--text:#f4f1ec;--muted:#a3a0a8;--accent:#ff3b5c;--accent-soft:#ffe3e8;--ok:#3ad29f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.55 'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(14,14,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:18px;white-space:nowrap}
+.logo span{background:var(--accent);color:#fff;padding:2px 8px;border-radius:6px;margin-left:4px}
+nav{display:flex;gap:18px;margin-left:auto;font-weight:700;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--text)}
+h1{font-size:clamp(44px,9vw,84px);font-weight:900;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:56px 0 12px}
+h2{font-size:clamp(30px,6vw,48px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 8px}
+.lead{color:var(--muted);font-size:19px}
+section{padding:24px 0 56px;border-bottom:1px solid var(--line)}
+.progress{display:flex;align-items:center;gap:16px;margin:28px 0 8px;font:800 13px/1 'Figtree';letter-spacing:.14em;text-transform:uppercase}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+ol.steps{list-style:none;margin-top:16px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.num{width:48px;height:48px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px}
+.step.current .num{border-color:var(--accent);color:var(--accent);box-shadow:0 0 18px rgba(255,59,92,.35)}
+.step.done .num{border-color:var(--ok);color:var(--ok)}
+.step h3{font-size:21px;font-weight:800;margin:8px 0 4px}
+.step p{color:var(--muted)} .step p b{color:var(--text)}
+.say{display:block;margin:12px 0 2px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--text);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font:800 15px 'Figtree';letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:2px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.btn:hover{border-color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.check{width:34px;height:34px;margin-top:8px;border:2px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center;color:transparent;font-size:20px;font-weight:900}
+.step.done .check{background:var(--ok);border-color:var(--ok);color:#0e0e10}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.tag{font:800 12px 'Figtree';letter-spacing:.12em;padding:4px 8px;border-radius:6px;background:var(--accent-soft);color:#000}
+.dl h3{font-size:19px;font-weight:800} .dl p{color:var(--muted);font-size:15px}
+.label{font:800 13px 'Figtree';letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 4px}
+.linkbox{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.linkbox input{flex:1;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:500 14px ui-monospace,Menlo,monospace}
+.note{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted)}
+.note b{color:var(--text)}
+details{border-top:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--accent);font-weight:900}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ok);color:#0e0e10;font-weight:800;padding:10px 18px;border-radius:10px;transition:transform .25s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+body{overflow-x:hidden}
+@media (max-width:420px){ nav a[href="#start"]{display:none} }
+@media (max-width:600px){
+  nav{gap:12px;font-size:14px}
+  .step{grid-template-columns:40px minmax(0,1fr) 34px;gap:12px}
+  header .wrap{gap:12px}
+  .logo{font-size:15px}
+  .num{width:38px;height:38px;font-size:17px}
+  .dl{grid-template-columns:minmax(0,1fr)}
+  .tag{justify-self:start}
+  .dl .btn{justify-self:start}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">Story<span>Studio</span></div>
+  <nav><a href="#start">Start here</a><a href="#downloads">Downloads</a><a href="#help">Help</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section id="start">
+    <h1>Start here</h1>
+    <p class="lead">Five steps. Then you just say “build this week’s stories”.</p>
+    <div class="progress"><span id="count">0 of 5 done</span><div class="bar"><i id="fill"></i></div><span id="pct">0%</span></div>
+
+    <ol class="steps">
+      <li class="step" data-step="1">
+        <div class="num">1</div>
+        <div>
+          <h3>Get the Claude desktop app</h3>
+          <p>Story Studio runs inside the Claude desktop app, in its <b>Code</b> tab. You need a paid plan. Pro is enough. You also need Google Chrome on a Mac (Windows already has Edge, which works).</p>
+          <div class="btns"><a class="btn" href="https://claude.ai/download" target="_blank" rel="noopener">Get Claude</a><a class="btn" href="https://www.google.com/chrome/" target="_blank" rel="noopener">Get Chrome</a></div>
+        </div>
+        <button class="check" aria-label="Mark step 1 done">✓</button>
+      </li>
+
+      <li class="step" data-step="2">
+        <div class="num">2</div>
+        <div>
+          <h3>Copy your install link</h3>
+          <p>One link. You paste it into Claude once, in step 3.</p>
+          <div class="btns"><button class="btn primary copy">Copy my link</button><a class="btn" href="#downloads">Go to downloads</a></div>
+        </div>
+        <button class="check" aria-label="Mark step 2 done">✓</button>
+      </li>
+
+      <li class="step" data-step="3">
+        <div class="num">3</div>
+        <div>
+          <h3>Install it</h3>
+          <p>Open the Claude desktop app and click the <b>Code</b> tab. Start a new session. Paste this along with your link:</p>
+          <span class="say">Install this plugin for me: <em>[paste your link]</em></span>
+          <p style="margin-top:12px">If Claude asks to allow something, click <b>Allow</b>. If it says it can’t install something, tell it: <b>“You can install this for me, install everything you need.”</b></p>
+        </div>
+        <button class="check" aria-label="Mark step 3 done">✓</button>
+      </li>
+
+      <li class="step" data-step="4">
+        <div class="num">4</div>
+        <div>
+          <h3>Set it up and pick your look</h3>
+          <p>Start a <b>new</b> session in the Code tab and say:</p>
+          <span class="say">Set up Story Studio for me.</span>
+          <p style="margin-top:12px">It checks your computer and asks for:</p>
+          <ul style="margin:8px 0 0 20px;color:var(--muted)">
+            <li>your brand name;</li>
+            <li>your DM keyword;</li>
+            <li>your look.</li>
+          </ul>
+          <p style="margin-top:12px">For the look, send a screenshot of stories you like, or keep the default: bold white text with white, red and pink bubbles. It then makes 2–3 sample frames. Ask for changes until you love them.</p>
+        </div>
+        <button class="check" aria-label="Mark step 4 done">✓</button>
+      </li>
+
+      <li class="step" data-step="5">
+        <div class="num">5</div>
+        <div>
+          <h3>Drop in your plan and say “build it”</h3>
+          <p>Put this week’s photos in <b>Story Studio › your brand › photos</b>. Attach your story plan (a PDF or pasted text) and say:</p>
+          <span class="say">Build this week’s stories.</span>
+          <p style="margin-top:12px">Your frames land in <b>out</b>, one folder per day.</p>
+          <ul style="margin:8px 0 0 20px;color:var(--muted)">
+            <li>Post the <b>Frame</b> files in order.</li>
+            <li>The <b>sticker guide</b> copies show where each poll, question box or link goes. Don’t post those.</li>
+            <li>Anything highlighted <b>yellow</b> is a detail only you know, like a poll result. Tell Claude and it updates that frame.</li>
+          </ul>
+        </div>
+        <button class="check" aria-label="Mark step 5 done">✓</button>
+      </li>
+    </ol>
+  </section>
+
+  <section id="downloads">
+    <h2>Downloads</h2>
+    <p class="lead">One link for the Claude desktop app.</p>
+
+    <div class="label">The studio</div>
+    <div class="dl">
+      <span class="tag">LINK</span>
+      <div><h3>Story Studio for Claude</h3><p>For the Claude desktop app (Code tab). You paste it into Claude once, in step 3.</p>
+        <div class="linkbox"><input id="link" readonly aria-label="Install link"></div></div>
+      <button class="btn primary copy">Copy my link</button>
+    </div>
+
+    <div class="label">You also need</div>
+    <div class="dl">
+      <span class="tag">LINK</span>
+      <div><h3>Claude</h3><p>The desktop app with a paid plan. Pro is enough.</p></div>
+      <a class="btn" href="https://claude.ai/download" target="_blank" rel="noopener">Get Claude</a>
+    </div>
+    <div class="dl">
+      <span class="tag">LINK</span>
+      <div><h3>Google Chrome</h3><p>Story Studio uses it in the background to draw your frames. Windows can use Edge instead.</p></div>
+      <a class="btn" href="https://www.google.com/chrome/" target="_blank" rel="noopener">Get Chrome</a>
+    </div>
+
+    <div class="note"><b>Updates.</b> When there’s a new version, open the Code tab and say: <b>“Check for Story Studio updates.”</b> Then start a new session.</div>
+  </section>
+
+  <section id="help">
+    <h2>Help</h2>
+    <p class="lead">The usual snags, and the fix.</p>
+    <details><summary>Claude doesn’t seem to know Story Studio</summary><p>Plugins load when a session starts. Start a <b>new</b> session in the Code tab, then say “Set up Story Studio for me.” Still nothing? Paste your install link again and say “Install this plugin for me.”</p></details>
+    <details><summary>A pop-up asks to install “command line developer tools” (Mac)</summary><p>Click <b>Install</b> and wait for it to finish. Story Studio needs a small piece of it (Python). Then tell Claude “done”.</p></details>
+    <details><summary>It says it needs Chrome</summary><p>Install Google Chrome from the Downloads section, then ask Claude to try again. You don’t need to make it your default browser.</p></details>
+    <details><summary>Text is running into a sticker spot or over a face</summary><p>Tell Claude exactly which frame and what’s wrong, for example: “Tuesday frame 3, the text covers my face, move it to the bottom.” It re-does only that frame.</p></details>
+    <details><summary>I want to change my look later</summary><p>Say “Change my Story Studio look” and send a screenshot or describe it. Your next build uses the new look.</p></details>
+    <details><summary>Where are my frames?</summary><p>In your home folder: <b>Story Studio › your brand › out › the week</b>. Or ask Claude: “Open my Story Studio frames.”</p></details>
+  </section>
+
+  <footer>Story Studio · Runs in your own Claude account. Not affiliated with or endorsed by Anthropic or Instagram.</footer>
+</main>
+
+<div class="toast" id="toast">Link copied</div>
+
+<script>
+const LINK = "https://github.com/elevationproject8-glitch/story-studio-plugin/blob/main/INSTALL.md";
+const KEY = "story-studio-steps";
+document.getElementById("link").value = LINK;
+
+let done = [];
+try { done = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+
+function render() {
+  const steps = [...document.querySelectorAll(".step")];
+  let current = null;
+  steps.forEach(s => {
+    const n = +s.dataset.step, isDone = done.includes(n);
+    s.classList.toggle("done", isDone);
+    s.classList.remove("current");
+    if (!isDone && current === null) current = s;
+  });
+  if (current) current.classList.add("current");
+  const pct = Math.round(done.length / steps.length * 100);
+  document.getElementById("count").textContent = `${done.length} of ${steps.length} done`;
+  document.getElementById("pct").textContent = pct + "%";
+  document.getElementById("fill").style.width = pct + "%";
+}
+
+document.querySelectorAll(".step .check").forEach(btn => btn.addEventListener("click", () => {
+  const n = +btn.closest(".step").dataset.step;
+  done = done.includes(n) ? done.filter(x => x !== n) : [...done, n];
+  try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+  render();
+}));
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(LINK); toast("Link copied"); }
+  catch (e) { const i = document.getElementById("link"); i.select(); document.execCommand("copy"); toast("Link copied"); }
+  if (!done.includes(2)) { done.push(2); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} render(); }
+}));
+
+render();
+</script>
+</body>
+</html>
