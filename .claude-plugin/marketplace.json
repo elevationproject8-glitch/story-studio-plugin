@@ -1,0 +1,12 @@
+{
+  "name": "story-studio-tools",
+  "owner": { "name": "Elevation Project" },
+  "description": "Story Studio: turn an Instagram story plan into ready-to-post frames.",
+  "plugins": [
+    {
+      "name": "story-studio",
+      "source": "./plugins/story-studio",
+      "description": "Turns an Instagram story plan into on-brand 1080x1920 story frames with sticker guides."
+    }
+  ]
+}
